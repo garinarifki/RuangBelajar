@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruang Belajar</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= LOGIN SCREEN ================= -->
+<div id="login-screen">
+  <div class="login-grain"></div>
+  <div class="login-wrap">
+    <div class="login-side">
+      <div>
+        <div class="brand-mark">
+          <div class="dot"></div>
+          <span>Ruang Belajar</span>
+        </div>
+        <h1>Belajar pelan-pelan,<br>asal tiap hari.</h1>
+        <p class="quote">"Pendidikan bukan persiapan untuk hidup, pendidikan adalah hidup itu sendiri." — semangat yang kami pegang di setiap kelas.</p>
+      </div>
+      <div class="stat-row">
+        <div><b>12+</b><span>Kelas tersedia</span></div>
+        <div><b>40</b><span>Latihan soal</span></div>
+        <div><b>100%</b><span>Gratis dipakai</span></div>
+      </div>
+    </div>
+
+    <div class="login-form-area">
+      <div class="tab-row">
+        <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">Masuk</button>
+        <button class="tab-btn" id="tab-register" onclick="switchTab('register')">Daftar</button>
+      </div>
+
+      <div class="login-error" id="login-error"></div>
+
+      <!-- LOGIN FORM -->
+      <form id="form-login" onsubmit="return doLogin(event)">
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="login-email" placeholder="kamu@email.com" required>
+        </div>
+        <div class="field">
+          <label>Kata sandi</label>
+          <input type="password" id="login-password" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn-primary">Masuk ke Ruang Belajar</button>
+        <div class="demo-note">
+          <b>Coba cepat:</b> klik tombol di bawah untuk masuk pakai akun demo, tanpa perlu daftar.
+        </div>
+        <button type="button" class="btn-ghost" style="width:100%; margin-top:10px;" onclick="demoLogin()">Masuk sebagai Tamu Demo</button>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form id="form-register" style="display:none;" onsubmit="return doRegister(event)">
+        <div class="field">
+          <label>Nama lengkap</label>
+          <input type="text" id="reg-name" placeholder="Nama kamu" required>
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="reg-email" placeholder="kamu@email.com" required>
+        </div>
+        <div class="field">
+          <label>Kata sandi</label>
+          <input type="password" id="reg-password" placeholder="Minimal 4 karakter" required minlength="4">
+          <div class="field-hint">Data disimpan hanya di peramban kamu sendiri (tidak ada server).</div>
+        </div>
+        <button type="submit" class="btn-primary">Buat akun</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="app">
+  <div class="app-shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand-mark">
+        <div class="dot"></div>
+        <span>Ruang Belajar</span>
+      </div>
+      <nav>
+        <div class="nav-section-label">Menu</div>
+        <button class="nav-item active" data-view="dashboard" onclick="goView('dashboard')"><span class="ic">⌂</span> Beranda</button>
+        <button class="nav-item" data-view="courses" onclick="goView('courses')"><span class="ic">▤</span> Kelas Saya</button>
+        <button class="nav-item" data-view="quiz" onclick="goView('quiz')"><span class="ic">✓</span> Kuis</button>
+        <button class="nav-item" data-view="notes" onclick="goView('notes')"><span class="ic">✎</span> Catatan</button>
+        <div class="nav-section-label">Akun</div>
+        <button class="nav-item" data-view="profile" onclick="goView('profile')"><span class="ic">◍</span> Profil</button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="avatar" id="sidebar-avatar">?</div>
+          <div>
+            <div class="name" id="sidebar-name">-</div>
+            <div class="role">Pelajar</div>
+          </div>
+        </div>
+        <button class="logout-btn" onclick="doLogout()">Keluar</button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- DASHBOARD -->
+      <section class="view active" id="view-dashboard">
+        <div class="topbar">
+          <div>
+            <div class="eyebrow">Beranda</div>
+            <h2 id="greeting">Selamat datang!</h2>
+            <div class="sub">Yuk lanjutkan belajar hari ini, sedikit-sedikit asal konsisten.</div>
+          </div>
+          <div class="streak-pill">🔥 <span id="streak-count">0</span> hari beruntun</div>
+        </div>
+
+        <div class="grid-3">
+          <div class="stat-card">
+            <div class="num" id="stat-progress">0%</div>
+            <div class="label">Progres belajar keseluruhan</div>
+            <div class="bar-bg"><div class="bar-fill" id="stat-progress-bar" style="width:0%"></div></div>
+          </div>
+          <div class="stat-card">
+            <div class="num" id="stat-lessons">0</div>
+            <div class="label">Pelajaran selesai</div>
+          </div>
+          <div class="stat-card">
+            <div class="num" id="stat-quiz">0</div>
+            <div class="label">Kuis sudah dikerjakan</div>
+          </div>
+        </div>
+
+        <div class="section-title"><span class="num-mark">01</span> Lanjutkan kelas</div>
+        <div class="course-grid" id="dashboard-courses"></div>
+
+        <div class="section-title"><span class="num-mark">02</span> Catatan terbaru</div>
+        <div class="note-grid" id="dashboard-notes"></div>
+      </section>
+
+      <!-- COURSES LIST -->
+      <section class="view" id="view-courses">
+        <div class="topbar">
+          <div>
+            <div class="eyebrow">Kelas Saya</div>
+            <h2>Semua kelas</h2>
+            <div class="sub">Pilih kelas untuk mulai membaca materinya.</div>
+          </div>
+        </div>
+        <div class="course-grid" id="courses-list"></div>
+      </section>
+
+      <!-- LESSON DETAIL -->
+      <section class="view" id="view-lesson">
+        <div class="topbar">
+          <div>
+            <div class="eyebrow" id="lesson-course-name">Kelas</div>
+            <h2 id="lesson-course-title">Judul Kelas</h2>
+          </div>
+          <button class="btn-ghost" onclick="goView('courses')">← Kembali ke daftar kelas</button>
+        </div>
+        <div class="lesson-layout">
+          <div class="lesson-list" id="lesson-list"></div>
+          <div class="lesson-content" id="lesson-content"></div>
+        </div>
+      </section>
+
+      <!-- QUIZ -->
+      <section class="view" id="view-quiz">
+        <div class="topbar">
+          <div>
+            <div class="eyebrow">Kuis</div>
+            <h2>Uji pemahaman kamu</h2>
+            <div class="sub">Pilih topik kuis, jawab semua soal, lihat skornya langsung.</div>
+          </div>
+        </div>
+        <div id="quiz-area"></div>
+      </section>
+
+      <!-- NOTES -->
+      <section class="view" id="view-notes">
+        <div class="topbar">
+          <div>
+            <div class="eyebrow">Catatan</div>
+            <h2>Catatan belajar</h2>
+            <div class="sub">Tulis hal penting yang kamu pelajari supaya tidak lupa.</div>
+          </div>
+        </div>
+        <div class="note-toolbar">
+          <input type="text" id="new-note-input" placeholder="Tulis catatan baru lalu tekan Enter...">
+          <button class="btn-primary" style="width:auto; padding:11px 20px;" onclick="addNote()">+ Tambah</button>
+        </div>
+        <div class="note-grid" id="notes-list"></div>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="view" id="view-profile">
+        <div class="topbar">
+          <div>
+            <div class="eyebrow">Akun</div>
+            <h2>Profil saya</h2>
+          </div>
+        </div>
+        <div class="profile-card">
+          <div class="profile-row">
+            <div class="avatar" id="profile-avatar">?</div>
+            <div>
+              <h3 id="profile-name">-</h3>
+              <div class="sub" id="profile-email" style="color:var(--ink-soft); font-size:13px;">-</div>
+            </div>
+          </div>
+          <div class="profile-stats">
+            <div><b id="p-lessons">0</b><span>Pelajaran</span></div>
+            <div><b id="p-quiz">0</b><span>Kuis</span></div>
+            <div><b id="p-streak">0</b><span>Hari beruntun</span></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast"><div class="dot"></div><span id="toast-text"></span></div>
+
+<script src="script.js"></script>
+</body>
+</html>
